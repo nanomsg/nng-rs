@@ -42,7 +42,7 @@ mod tests {
             let mut recv_val: u32 = 0;
             assert_eq!(0, nng_msg_trim_u32(recv_msg, &mut recv_val));
             assert_eq!(val, recv_val);
-
+            nng_msg_free(recv_msg);
             nng_socket_close(req_socket);
             nng_socket_close(rep_socket);
         }
